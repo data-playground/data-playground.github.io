@@ -8,7 +8,7 @@ tags: ["Python", "SQL", "FastAPI", "Gemini AI", "data engineering"]
 life_os_id: 555
 ---
 
-> **Test post.** This is a test of my publishing pipeline and will be removed shortly.
+> **Test post.** This is a test of my publishing pipeline and will be removed shortly. (Updated: this line tests changing a published post.)
 
 It is seven in the evening. There are eggs, rice, and half an onion in the kitchen, and I am hungry enough to be honest about my options. Every recipe site I know starts from the dish: you type "fried rice" and it hands you a list that needs three things you don't have. I wanted the question turned around. Start from the kitchen, and tell me what I can cook with what is already there.
 
