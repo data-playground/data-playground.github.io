@@ -177,6 +177,8 @@ exclude:
   - LICENSE
   - log
   - node_modules
+  - AGENTS.md # instructions for coding agents, not a page
+  - boleiro/AGENTS.md
   - package.json
   - package-lock.json
   - Rakefile

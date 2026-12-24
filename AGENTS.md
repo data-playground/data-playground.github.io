@@ -1,0 +1,99 @@
+# Data Playground website
+
+Jekyll site (Minimal Mistakes theme 4.24.0, customised) published by GitHub Pages at https://data-playground.github.io. Every commit on `main` goes live a minute or two later: GitHub builds it from source.
+
+**This repo is public.** Never commit passwords, private paths, personal details or information about the owner's other systems.
+
+## Commands
+
+Run from the repo root. They need Docker and Python 3, not Ruby. In a fresh clone, first run `git submodule update --init --depth 1`.
+
+| Command | What it does | Time |
+|---|---|---|
+| `_tools/site.sh check` | Builds the site and checks pages, links and posts. **Run before every commit.** | about 30 s |
+| `_tools/site.sh build` | Only builds, into `_site/` | about 20 s |
+| `_tools/site.sh preview` | Serves http://localhost:4000 and rebuilds on changes, until stopped | about 20 s to start |
+
+In the preview, open `/portfolio.html` and `/programs/`: `/portfolio` without `.html` only works on GitHub Pages.
+
+The first run also builds a Docker image, which takes a few minutes. The build needs internet access because it downloads the theme. Warnings about pagination, Faraday and GitHub authentication are normal.
+
+## Git
+
+- Work on a branch and open a pull request. The owner merges. A hook stops Claude from committing on `main`, pushing to it or merging.
+- Do not add branch protection or required checks on `main`: the owner's publishing app commits posts straight to it.
+
+## Must not change
+
+The publishing app creates the "Add post", "Update post" and "Remove post" commits. It depends on:
+
+- the `_posts/` folder
+- post file names like `YYYY-MM-DD-slug.md`
+- the posts permalink `/:collection/:title` in `_config.yml`
+- the `life_os_id` line in a post: never edit, copy or remove it
+
+Also keep existing URLs working.
+
+## Folder map
+
+| Path | What it is |
+|---|---|
+| `_posts/` | Blog posts, at `/posts/<slug>`. Several are old samples; leave them unless asked. |
+| `_portfolio/` | Portfolio items, at `/portfolio/<file name>` |
+| `_programs/` | Pages about tools, at `/programs/<file name>` |
+| `_pages/` | Main pages, mostly a few lines that pick a layout |
+| `_layouts/`, `_includes/`, `_sass/`, `assets/` | Theme files mixed with custom ones, see below |
+| `_data/navigation.yml` | Main menu |
+| `_data/data_playground_data/` | Git submodule with collected news. Frozen: the job that updated it no longer runs. Do not edit or update it. |
+| `_tools/` | Build and check scripts, not published |
+| `boleiro/` | A separate app (browser football game), live at `/boleiro/`. Read `boleiro/README.md` first. |
+| `code/Recipes/` | Legacy, no longer used, but the unpublished Recipes post links to it. Leave it. |
+
+Files at the root or in folders without a leading `_` or `.` are published. To keep one off the site, add it to `exclude` in `_config.yml`.
+
+**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`; `home.html` is the unused theme version. The other main custom layouts are `portfolio`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones. Do not reformat or upgrade files that only copy the theme.
+
+## Do not search or read whole
+
+- `_site/`: build output, never edit it
+- `_data/data_playground_data/*.json` and `_data/worskpace_data.json`: up to 6 MB each
+- `_pages/Google Knowledge/*.xml`: near-identical copies of one template
+- `assets/js/main.min.js`, `assets/js/vendor/`, `assets/js/lunr/`, `boleiro/js/data/world.js`, `package-lock.json`
+
+## Adding content
+
+**Post**: `_posts/YYYY-MM-DD-slug.md`. The app normally does this.
+
+```yaml
+title: "Data Storage"
+date: 2022-01-12T17:00:00+00:00
+description: "One sentence."
+categories:
+  - en
+tags: ["Python", "SQL"]
+```
+
+A far-future date, such as 2999-01-01, means "not published". Leave those dates alone.
+
+**Portfolio item**: `_portfolio/<name>.md`, plus an image in `assets/img/portfolio/`. The cards and filters on `/portfolio` use `tools`, `topics`, `description` and `thumbnail`. Reuse existing tool and topic names, because each new one adds a filter.
+
+```yaml
+title: "FIFA Data Pull"
+main_tool: python
+tools:
+  - Python
+topics:
+  - ETL
+date: 2025-07-01T00:00:00+00:00
+location: https://github.com/...   # code or Tableau link
+description: "One sentence."
+thumbnail: "/assets/img/portfolio/fifa_data_pull.png"
+```
+
+**Program page**: `_programs/<tool>.md` with `title`, `categories` (`installation`, `signup`), `language` (`en`) and `program` (the tool's name in lowercase).
+
+**Scripts on one page**: list them under `include_scripts` in the front matter, as in `_portfolio/nba_stat_race_dash.md`.
+
+## Google Knowledge
+
+`/google-knowledge` is built by `_layouts/google_posts.html` from two submodule files, `GOOGLE_WORKSPACE_BLOG.json` and `GOOGLE_APPS_UPDATES.json`. The RSS and JSON feeds in `_pages/` that go with it are currently broken: the files contain leftover merge conflict markers. `build_pages.py`, which generated them, does not run either. Do not fix these as part of other work.

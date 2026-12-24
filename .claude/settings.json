@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(_tools/site.sh build)",
+      "Bash(_tools/site.sh check)",
+      "Bash(_tools/site.sh preview)",
+      "Bash(node boleiro/tests/harness.js boleiro/index.html boleiro/tests/cases/*)"
+    ],
+    "deny": [
+      "Edit(/_site/**)",
+      "Edit(/_data/data_playground_data/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_main.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
