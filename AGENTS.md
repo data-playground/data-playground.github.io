@@ -38,7 +38,7 @@ Also keep existing URLs working.
 
 | Path | What it is |
 |---|---|
-| `_posts/` | Blog posts, at `/posts/<slug>`. Several are old samples; leave them unless asked. |
+| `_posts/` | Blog posts, at `/posts/<slug>`. |
 | `_portfolio/` | Portfolio items, at `/portfolio/<file name>` |
 | `_programs/` | Pages about tools, at `/programs/<file name>` |
 | `_pages/` | Main pages, mostly a few lines that pick a layout |
