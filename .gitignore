@@ -1,0 +1,14 @@
+# Build output and caches
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/bundle/
+node_modules/
+__pycache__/
+boleiro/dist/
+
+# Personal Claude Code files
+.claude/settings.local.json
+CLAUDE.local.md
