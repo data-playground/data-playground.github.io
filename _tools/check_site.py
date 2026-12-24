@@ -18,10 +18,7 @@ MUST_NOT_EXIST = ["AGENTS.md", "AGENTS.html", "CLAUDE.md", "CLAUDE.html",
                   "boleiro/AGENTS.md", "boleiro/AGENTS.html", "_tools"]
 
 # Problems that were already on the live site. Remove a line once it is fixed; never add one to hide a new problem.
-KNOWN_BROKEN_LINKS = {
-    "/about/",       # main menu, _data/navigation.yml; the page is at /pages/about
-    "/sample-page",  # redirect in _posts/pt/2018-02-24-sample-page-1.md
-}
+KNOWN_BROKEN_LINKS = set()
 
 errors = []
 
