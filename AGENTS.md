@@ -38,7 +38,7 @@ Also keep existing URLs working.
 
 | Path | What it is |
 |---|---|
-| `_posts/` | Blog posts, at `/posts/<slug>`. Several are old samples; leave them unless asked. |
+| `_posts/` | Blog posts, at `/posts/<slug>`. |
 | `_portfolio/` | Portfolio items, at `/portfolio/<file name>` |
 | `_programs/` | Pages about tools, at `/programs/<file name>` |
 | `_pages/` | Main pages, mostly a few lines that pick a layout |
@@ -56,7 +56,7 @@ Files at the root or in folders without a leading `_` or `.` are published. To k
 ## Do not search or read whole
 
 - `_site/`: build output, never edit it
-- `_data/data_playground_data/*.json` and `_data/worskpace_data.json`: up to 6 MB each
+- `_data/data_playground_data/*.json`: up to 6 MB each
 - `_pages/Google Knowledge/*.xml`: near-identical copies of one template
 - `assets/js/main.min.js`, `assets/js/vendor/`, `assets/js/lunr/`, `boleiro/js/data/world.js`, `package-lock.json`
 
