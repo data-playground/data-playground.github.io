@@ -4,14 +4,20 @@ date: 2021-01-04T18:00:00+00:00
 author_profile: false
 ---
 
-Use this page as the about page for Data Playground. Include some images and topics.
+Data Playground is a place to have fun with data, analytics and automation. I'm Pedro Mano, and this is where I share the projects I build along the way.
 
-This is an example page. It's different from a blog post because it will stay in one place and will show up in your site navigation (in most themes). Most people start with an About page that introduces them to potential site visitors. It might say something like this:
+## What you'll find here
 
-> Hi there! I'm a bike messenger by day, aspiring actor by night, and this is my website. I live in Los Angeles, have a great dog named Jack, and I like pi'a coladas. (And gettin' caught in the rain.)
+Most projects start with a topic I enjoy, such as football, basketball, movies or TV shows, and a question about it. They cover the different stages of working with data:
 
-...or something like this:
+- **Gathering data** from public APIs and websites, like [FIFA match data](/portfolio/fifa_data_pull) and [NBA box scores](/portfolio/nba_game_summary)
+- **Exploring and visualizing it**, like the [history of the FIFA World Cup told through its goals](/portfolio/fifa_world_cup_goals)
+- **Building models and apps**, like a [movie and TV show recommender](/portfolio/movie_tv_recommender_3_app)
 
-> The XYZ Doohickey Company was founded in 1971, and has been providing quality doohickeys to the public ever since. Located in Gotham City, XYZ employs over 2,000 people and does all kinds of awesome things for the Gotham community.
+## Where to start
 
-You should probably delete this page and create new pages for your content. Have fun!
+- [Portfolio](/portfolio): all the projects, with links to the code or the dashboard
+- [Posts](/archive/): articles
+- [Programs](/programs/): the tools I use, including Python, BigQuery and Tableau
+
+You can also find Data Playground on [GitHub](https://github.com/data-playground), [Tableau Public](https://public.tableau.com/app/profile/data.playground) and [X](https://twitter.com/PlaygroundData).
