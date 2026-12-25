@@ -90,6 +90,7 @@ topics:
   - ETL
 date: 2025-07-01T00:00:00+00:00
 location: https://github.com/...   # code or Tableau link
+# button_label: "Play the game"    # optional, replaces the usual button text
 description: "One short sentence."
 order: 70                    # position in the list, lowest first
 picture_words: "FIFA match data"

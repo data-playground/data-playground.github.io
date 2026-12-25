@@ -20,7 +20,7 @@ layout: default
         <h1 id="page-title" class="page__title">{{ page.title | escape }}</h1>
         <div class="page__content">{{ intro }}</div>
         {% if page.location %}
-          <a class="button" href="{{ page.location | escape }}">{% if page.main_tool == "tableau" %}Open the dashboard{% else %}View the code{% endif %}</a>
+          <a class="button" href="{{ page.location | escape }}">{% if page.button_label %}{{ page.button_label | escape }}{% elsif page.main_tool == "tableau" %}Open the dashboard{% else %}View the code{% endif %}</a>
         {% endif %}
       </div>
     </div>
