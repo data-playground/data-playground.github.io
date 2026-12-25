@@ -1,6 +1,17 @@
 ---
 title: "Posts by Category"
-layout: categories
+layout: empty
 permalink: /category
-author_profile: true
+sitemap: false
 ---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title }}</title>
+    <link rel="canonical" href="{{ '/categories' | absolute_url }}">
+    <script>location.replace("{{ '/categories' | relative_url }}" + location.search);</script>
+    <meta http-equiv="refresh" content="0; url={{ '/categories' | relative_url }}">
+  </head>
+  <body><p>This page moved to <a href="{{ '/categories' | relative_url }}">Posts by Category</a>.</p></body>
+</html>

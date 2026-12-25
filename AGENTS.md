@@ -52,7 +52,7 @@ Also keep existing URLs working.
 
 Files at the root or in folders without a leading `_` or `.` are published. To keep one off the site, add it to `exclude` in `_config.yml`.
 
-**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`; `home.html` is the unused theme version. It shows the latest post large, then four small cards: the next posts, filled up with projects in their `order`. `page` is for plain text pages, such as About, `post` is for blog posts and `project` for portfolio items. The other main custom layouts are `portfolio`, `portfolio-embed`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones. Do not reformat or upgrade files that only copy the theme.
+**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`. It shows the latest post large, then four small cards: the next posts, filled up with projects in their `order`. `page` is for plain text pages, such as About, `post` is for blog posts and `project` for portfolio items. The other main custom layouts are `portfolio`, `portfolio-embed`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones (posts by category, tag or language, all through `_includes/post_filter.html`). Theme layouts that are not here, such as `splash`, still exist in the remote theme. `/google-knowledge` needs Tailwind, and the shared styles were made on top of Bootstrap, so keep both in `_includes/head.html`. Do not reformat or upgrade files that only copy the theme.
 
 ## Do not search or read whole
 

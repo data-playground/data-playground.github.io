@@ -1,0 +1,60 @@
+{%- comment -%}
+Posts list with filter buttons, used by /categories, /tags and /languages.
+Parameters: field (the post field to filter on: categories, tags or language),
+param (its name in the address, as in ?tag=SQL), label (for screen readers).
+{%- endcomment -%}
+{%- assign posts = site.posts | where_exp: "item", "item.hidden != true" -%}
+{%- assign none = "" | split: "" -%}
+{%- assign values = none -%}
+{%- for post in posts -%}
+  {%- if post[include.field] -%}{%- assign values = values | push: post[include.field] -%}{%- endif -%}
+{%- endfor -%}
+{%- assign values = values | join: "|" | split: "|" | uniq | sort_natural -%}
+
+<div class="filters" role="group" aria-label="{{ include.label }}">
+  <button class="filters__button" type="button" data-filter="All" aria-pressed="true">All</button>
+  {% for value in values %}
+    <button class="filters__button" type="button" data-filter="{{ value | escape }}" aria-pressed="false">{{ value | escape }}</button>
+  {% endfor %}
+</div>
+
+{% for post in posts %}
+  {%- assign post_values = none | push: post[include.field] | join: "|" -%}
+  <div class="post-filter" data-filters="{{ post_values | escape }}">
+    {% include post_item.html post=post class="post-item--row" %}
+  </div>
+{% endfor %}
+
+<script>
+  (function () {
+    var param = '{{ include.param }}';
+    var buttons = Array.from(document.querySelectorAll('.filters__button'));
+    var items = Array.from(document.querySelectorAll('.post-filter'));
+
+    // An unknown value in the address shows all posts.
+    function show(filter) {
+      var matches = items.filter(function (item) {
+        return item.dataset.filters.split('|').includes(filter);
+      });
+      if (!matches.length) {
+        filter = 'All';
+        matches = items;
+      }
+      items.forEach(function (item) { item.hidden = !matches.includes(item); });
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.filter === filter);
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set(param, button.dataset.filter);
+        window.history.replaceState(null, '', url);
+        show(button.dataset.filter);
+      });
+    });
+
+    show(new URLSearchParams(window.location.search).get(param) || 'All');
+  })();
+</script>
