@@ -1,15 +1,57 @@
 ---
-layout: one-page-list
+layout: default
 ---
 
-{{ content }}
+{%- assign posts = site.posts | where_exp: "item", "item.hidden != true" -%}
+{%- assign latest = posts | first -%}
+{%- include post_project.html post=latest -%}
+{%- assign latest_project = project -%}
 
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-{%- assign post = site.posts | first -%}
+{%- comment -%}
+Four small cards: the next newest posts, then projects until there are four.
+The latest post's own project is skipped, because its picture is often the same.
+{%- endcomment -%}
+{%- assign cards = posts | slice: 1, 4 -%}
+{%- assign projects = site.portfolio | sort: "order", "last" -%}
+{%- for item in projects -%}
+  {%- if cards.size >= 4 -%}{%- break -%}{%- endif -%}
+  {%- if item.url != latest_project.url -%}{%- assign cards = cards | push: item -%}{%- endif -%}
+{%- endfor -%}
 
-<section id="{{ year.name }}" class="taxonomy__section">
-  <h2 class="archive__subtitle">Latest Article</h2>
-  <div class="entries-{{ entries_layout }}">
-      {% include archive-single.html type=entries_layout %}
+<main id="main" class="home">
+  {% if latest %}
+    {%- assign summary = latest.description | default: latest.excerpt | markdownify | strip_html | strip_newlines | truncate: 160 -%}
+    <a class="home-latest{% if latest.title.size > 40 %} home-latest--long{% endif %}" href="{{ latest.url | relative_url }}">
+      <span class="home-latest__picture">
+        {% if latest.thumbnail %}
+          <img src="{{ latest.thumbnail | relative_url }}" alt="">
+        {% else %}
+          {%- include post_words.html post=latest -%}
+          <span class="tile" aria-hidden="true">{{ words | escape }}</span>
+        {% endif %}
+      </span>
+      <span class="home-latest__text">
+        <span class="home-latest__label">Latest post</span>
+        <h1 class="home-latest__title">{{ latest.title | escape }}</h1>
+        {% if summary != "" %}<span class="home-latest__summary">{{ summary }}</span>{% endif %}
+      </span>
+    </a>
+  {% endif %}
+
+  <div class="home-cards">
+    {% for item in cards %}
+      <a class="home-card" href="{{ item.url | relative_url }}">
+        {% if item.thumbnail %}
+          <img class="home-card__picture" src="{{ item.thumbnail | relative_url }}" alt="">
+        {% else %}
+          {%- assign words = item.picture_words -%}
+          {%- unless words -%}{%- include post_words.html post=item -%}{%- endunless -%}
+          <span class="home-card__picture tile" aria-hidden="true">{{ words | escape }}</span>
+        {% endif %}
+        <h2 class="home-card__title">{{ item.title | escape }}</h2>
+      </a>
+    {% endfor %}
   </div>
-</section>
+
+  <p class="home-links"><a href="{{ '/archive/' | relative_url }}">All posts</a> <a href="{{ '/portfolio' | relative_url }}">All projects</a></p>
+</main>
