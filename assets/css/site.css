@@ -18,6 +18,37 @@
   --title-size: 48px;
 }
 
+/* Basics that undo Bootstrap's defaults. More specific rules in the theme and below still win. */
+
+img {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+p {
+  margin: 0;
+}
+
+pre,
+code,
+kbd {
+  font-size: 1em;
+}
+
 @media (max-width: 767px) {
   :root {
     --gutter: 16px;
