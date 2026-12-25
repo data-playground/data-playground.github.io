@@ -1,0 +1,22 @@
+{%- comment -%} One post in the posts list. Parameters: post, class. {%- endcomment -%}
+{%- assign item_post = include.post -%}
+{%- include post_project.html post=item_post -%}
+{%- assign summary = item_post.description | default: item_post.excerpt | markdownify | strip_html | strip_newlines | truncate: 160 -%}
+<article class="post-item {{ include.class }}">
+  {% if item_post.thumbnail %}
+    <img class="post-item__picture" src="{{ item_post.thumbnail | relative_url }}" alt="">
+  {% else %}
+    {%- if item_post.tags.size > 0 -%}
+      {%- assign words = item_post.tags | slice: 0, 2 | join: ", " -%}
+    {%- else -%}
+      {%- assign words = item_post.title | truncatewords: 4, "" -%}
+    {%- endif -%}
+    <div class="post-item__picture post-item__picture--words" aria-hidden="true">{{ words | escape }}</div>
+  {% endif %}
+  <div class="post-item__text">
+    <time class="post-item__date" datetime="{{ item_post.date | date_to_xmlschema }}">{{ item_post.date | date: "%B %-d, %Y" }}</time>
+    <h2 class="post-item__title"><a href="{{ item_post.url | relative_url }}">{{ item_post.title | escape }}</a></h2>
+    {% if summary != "" %}<p class="post-item__summary">{{ summary }}</p>{% endif %}
+    {% if project %}<a class="post-item__project" href="{{ project.url | relative_url }}">Project: {{ project.post_tag | escape }}</a>{% endif %}
+  </div>
+</article>

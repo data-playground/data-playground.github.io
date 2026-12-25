@@ -52,7 +52,7 @@ Also keep existing URLs working.
 
 Files at the root or in folders without a leading `_` or `.` are published. To keep one off the site, add it to `exclude` in `_config.yml`.
 
-**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`; `home.html` is the unused theme version. `page` is for plain text pages, such as About. The other main custom layouts are `portfolio`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones. Do not reformat or upgrade files that only copy the theme.
+**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`; `home.html` is the unused theme version. `page` is for plain text pages, such as About, and `post` is for blog posts. The other main custom layouts are `portfolio`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones. Do not reformat or upgrade files that only copy the theme.
 
 ## Do not search or read whole
 
@@ -74,12 +74,15 @@ categories:
 tags: ["Python", "SQL"]
 ```
 
+Optional: `thumbnail` (picture path, in `assets/img/posts/`) and `thumbnail_alt` (what it shows). Without a picture, the posts list shows a tile with the first two tags. To link a post to a project, add the project's `post_tag` to the post's `tags`. The app does not write these fields, so posts must look right without them.
+
 A far-future date, such as 2999-01-01, means "not published". Leave those dates alone.
 
 **Portfolio item**: `_portfolio/<name>.md`, plus an image in `assets/img/portfolio/`. The cards and filters on `/portfolio` use `tools`, `topics`, `description` and `thumbnail`. Reuse existing tool and topic names, because each new one adds a filter.
 
 ```yaml
 title: "FIFA Data Pull"
+post_tag: "FIFA data pull"   # short name; posts with this tag link here
 main_tool: python
 tools:
   - Python

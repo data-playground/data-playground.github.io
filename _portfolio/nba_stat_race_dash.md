@@ -1,5 +1,6 @@
 ---
 title: "NBA Stat Race Dashboard"
+post_tag: "NBA stat race"
 main_tool: tableau
 tools: 
   - Tableau

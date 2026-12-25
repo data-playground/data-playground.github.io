@@ -1,0 +1,26 @@
+---
+layout: default
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/posts.css' | relative_url }}">
+
+{%- assign words_per_minute = page.words_per_minute | default: site.words_per_minute | default: 200 -%}
+{%- assign minutes = content | strip_html | number_of_words | divided_by: words_per_minute | at_least: 1 -%}
+{%- include post_project.html post=page -%}
+<main id="main">
+  <article class="text-page post">
+    <p class="post__meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>, {{ minutes }} minute read</p>
+    <h1 id="page-title" class="page__title">{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="post__summary">{{ page.description | escape }}</p>{% endif %}
+    {% if page.thumbnail %}<img class="post__picture" src="{{ page.thumbnail | relative_url }}" alt="{{ page.thumbnail_alt | escape }}">{% endif %}
+    <div class="page__content">
+      {{ content }}
+    </div>
+    {% if project %}
+      <a class="post__project" href="{{ project.url | relative_url }}">
+        {% if project.thumbnail %}<img src="{{ project.thumbnail | relative_url }}" alt="" loading="lazy">{% endif %}
+        <span><span class="post__project-label">From the project</span> <span class="post__project-title">{{ project.post_tag | escape }}</span></span>
+      </a>
+    {% endif %}
+  </article>
+</main>
