@@ -1,112 +1,17 @@
 ---
-layout: archive-embed
+layout: embed
 ---
 
-{{ content }}
-
-{% assign all_tools = "" | split: "," %} 
-{% for item in site.portfolio %}
-  {% if item.tools %}
-    {% assign all_tools = all_tools | concat: item.tools %}
-  {% endif %}
-{% endfor %}
-
-{% assign unique_tools = all_tools | uniq %} 
-
-{% assign all_topics = "" | split: "," %} 
-{% for item in site.portfolio %}
-  {% if item.topics %}
-    {% assign all_topics = all_topics | concat: item.topics %}
-  {% endif %}
-{% endfor %}
-
-{% assign unique_topics = all_topics | uniq %} 
-
-<ul class="taxonomy__index grid grid-cols-1 sm:grid-cols-4 sm:grid-cols-5 lg:grid-cols-6 sm:gap-y-2 lg:gap-y-4 gap-x-5">
-	<li>
-		<a href="javascript:;" id="All" onclick="filterUsingCategory(this.id)" class="no-underline hover:no-underline">
-			<strong>*Show All*</strong> <span class="taxonomy__count">{{ site.portfolio.size }}</span>
-		</a>
-	</li>  
-    {% for category in unique_tools %}
-		{% assign filtered_assets = site.portfolio | where: 'tools', category %}
-		{% assign count = filtered_assets | size %}
-        <li>
-			<a href="javascript:;" id="{{ category }}" onclick="filterUsingCategory(this.id)" class="no-underline hover:no-underline">
-				<strong>{{ category }}</strong> <span class="taxonomy__count">{{ count }}</span>
-			</a>
-        </li>
-    {% endfor %}
-    {% for topic in unique_topics %}
-		{% assign filtered_assets = site.portfolio | where: 'topics', topic %}
-		{% assign count = filtered_assets | size %}
-        <li>
-			<a href="javascript:;" id="{{ topic }}" onclick="filterUsingCategory(this.id)" class="no-underline hover:no-underline">
-				<strong>{{ topic }}</strong> <span class="taxonomy__count">{{ count }}</span>
-			</a>
-        </li>
-    {% endfor %}
-</ul>
-
-<main class="max-w-6xl mx-auto">
-	<div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-		{% for post in site.portfolio %}
-			{% include archive-single-portfolio.html type=entries_layout %}
-		{% endfor %}
-	</div>
+<main id="main" class="project-embed">
+  {% include project_list.html new_tab=true %}
 </main>
 
-<br>
-
-<a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
-
-<style>
-.archive {
-	width: -webkit-fill-available;
-    padding: 0;
-}
-</style>
-<script type="text/javascript">
-	document.addEventListener("DOMContentLoaded", function() {
-		let urlParams = new URLSearchParams(window.location.search)
-		let selectedCategory = !urlParams.get("cat") ? 'All' : urlParams.get("cat")
-    
-		let posts = $(".list__item")
-		for (p=0; p<= posts.length-1;p++){
-        //cats = posts[p].getAttribute("categories");
-			posts[p].style.display = 
-				(selectedCategory == 'All' || Array.from(posts[p].querySelectorAll('#filter-inputs span')).some(function(e){return e.textContent.trim() === selectedCategory})) 
-					? 'unset' 
-					: 'none';
-		}
-		
-  
-		let scrollHeight = document.querySelector(".initial-content-embed").offsetHeight // document.documentElement.scrollHeight; // Or document.body.scrollHeight
-		console.log("scrollHeight: " + scrollHeight)
-
-		// Send the message to the parent window
-		// Replace 'https://your-parent-site.com' with the actual origin of the parent window for security
-		window.parent.postMessage({ "scrollHeight": scrollHeight }, 'https://pedromanodemoura.github.io/');
-	});
-  
-	function filterUsingCategory(selectedCategory) {
-		let url = new URL(window.location.href);
-		url.searchParams.set('cat', selectedCategory);
-		window.history.pushState(null, '', url.toString());
-		let posts = $(".list__item")
-		for (p=0; p<= posts.length-1;p++){
-			//cats = posts[p].getAttribute("categories");
-			posts[p].style.display = 
-				(selectedCategory == 'All' || Array.from(posts[p].querySelectorAll('#filter-inputs span')).some(function(e){return e.textContent.trim() === selectedCategory})) 
-					? 'unset' 
-					: 'none';
-		}
-  
-		let scrollHeight = document.querySelector(".initial-content-embed").offsetHeight // document.documentElement.scrollHeight; // Or document.body.scrollHeight
-		console.log("scrollHeight: " + scrollHeight)
-
-		// Send the message to the parent window
-		// Replace 'https://your-parent-site.com' with the actual origin of the parent window for security
-		window.parent.postMessage({ "scrollHeight": scrollHeight }, 'https://pedromanodemoura.github.io/');
-	}
+<script>
+  // The website that embeds this page uses this message to set the frame's height.
+  (function () {
+    var content = document.querySelector('.initial-content-embed');
+    new ResizeObserver(function () {
+      window.parent.postMessage({ scrollHeight: content.offsetHeight }, 'https://pedromanodemoura.github.io/');
+    }).observe(content);
+  })();
 </script>

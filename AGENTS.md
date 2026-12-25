@@ -52,7 +52,7 @@ Also keep existing URLs working.
 
 Files at the root or in folders without a leading `_` or `.` are published. To keep one off the site, add it to `exclude` in `_config.yml`.
 
-**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`; `home.html` is the unused theme version. `page` is for plain text pages, such as About, and `post` is for blog posts. The other main custom layouts are `portfolio`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones. Do not reformat or upgrade files that only copy the theme.
+**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`; `home.html` is the unused theme version. `page` is for plain text pages, such as About, `post` is for blog posts and `project` for portfolio items. The other main custom layouts are `portfolio`, `portfolio-embed`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones. Do not reformat or upgrade files that only copy the theme.
 
 ## Do not search or read whole
 
@@ -78,21 +78,24 @@ Optional: `thumbnail` (picture path, in `assets/img/posts/`) and `thumbnail_alt`
 
 A far-future date, such as 2999-01-01, means "not published". Leave those dates alone.
 
-**Portfolio item**: `_portfolio/<name>.md`, plus an image in `assets/img/portfolio/`. The cards and filters on `/portfolio` use `tools`, `topics`, `description` and `thumbnail`. Reuse existing tool and topic names, because each new one adds a filter.
+**Project (portfolio item)**: `_portfolio/<name>.md`. With a real screenshot, put it in `assets/img/portfolio/` and use `thumbnail` and `thumbnail_alt`. Without one, use `picture_words` instead: a few words shown on a plain tile. The filters on `/portfolio` use `tools`. `topics` have no button, but links such as `/portfolio?cat=ETL` work with both. Reuse existing names. The first paragraph shows next to the picture, the rest below.
 
 ```yaml
-title: "FIFA Data Pull"
+title: "FIFA data pull"
 post_tag: "FIFA data pull"   # short name; posts with this tag link here
-main_tool: python
+main_tool: python            # "tableau" makes the button say "Open the dashboard"
 tools:
   - Python
 topics:
   - ETL
 date: 2025-07-01T00:00:00+00:00
 location: https://github.com/...   # code or Tableau link
-description: "One sentence."
-thumbnail: "/assets/img/portfolio/fifa_data_pull.png"
+description: "One short sentence."
+order: 70                    # position in the list, lowest first
+picture_words: "FIFA match data"
 ```
+
+`/portfolio-embed` is shown inside another website of the owner, which sets the frame height from the message that page sends. Keep that message.
 
 **Program page**: `_programs/<tool>.md` with `title`, `categories` (`installation`, `signup`), `language` (`en`) and `program` (the tool's name in lowercase).
 

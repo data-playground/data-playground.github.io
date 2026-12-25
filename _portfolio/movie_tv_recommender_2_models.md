@@ -1,5 +1,5 @@
 ---
-title: "Movie and TV Recommender - Part 2: the Models"
+title: "Recommender models"
 post_tag: "Recommender models"
 main_tool: python
 tools: 
@@ -10,8 +10,9 @@ topics:
   - Artificial Intelligence
 date: 2025-07-01T00:00:00+00:00
 location: https://github.com/data-playground/data-playground-base/blob/main/movie_recommender/movie_recommender_models.py
-description: "Building models to recommend movies and TV shows based on previously watched content and its metadata (name, keywords and genres)"
-thumbnail: "/assets/img/portfolio/movie_tv_recommender_models.png"
+description: "Different ways to decide what is similar."
+order: 90
+picture_words: "Keywords, n-grams and BERT"
 ---
 
 Who has not spent a good part of their night or weekend scrolling through all their streaming services to decide of what to watch next? While every service has their own recommender, a struggle is to find cross-service recommendations, getting that whodunnit marathon right.

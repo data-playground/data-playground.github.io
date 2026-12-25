@@ -11,7 +11,7 @@
     {%- else -%}
       {%- assign words = item_post.title | truncatewords: 4, "" -%}
     {%- endif -%}
-    <div class="post-item__picture post-item__picture--words" aria-hidden="true">{{ words | escape }}</div>
+    <div class="post-item__picture tile" aria-hidden="true">{{ words | escape }}</div>
   {% endif %}
   <div class="post-item__text">
     <time class="post-item__date" datetime="{{ item_post.date | date_to_xmlschema }}">{{ item_post.date | date: "%B %-d, %Y" }}</time>

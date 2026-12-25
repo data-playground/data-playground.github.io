@@ -1,0 +1,59 @@
+---
+layout: default
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/posts.css' | relative_url }}">
+
+{%- comment -%} The first paragraph goes next to the picture, the rest below. {%- endcomment -%}
+{%- assign intro = page.excerpt | strip -%}
+{%- assign rest = content | remove_first: intro | strip -%}
+<main id="main">
+  <article class="project">
+    <div class="project__top">
+      {% if page.thumbnail %}
+        <img class="project__picture" src="{{ page.thumbnail | relative_url }}" alt="{{ page.thumbnail_alt | escape }}">
+      {% else %}
+        <div class="project__picture tile" aria-hidden="true">{{ page.picture_words | default: page.title | escape }}</div>
+      {% endif %}
+      <div class="project__intro text-page">
+        <p class="project__meta">{{ page.tools | join: ", " | escape }}, {{ page.date | date: "%B %Y" }}</p>
+        <h1 id="page-title" class="page__title">{{ page.title | escape }}</h1>
+        <div class="page__content">{{ intro }}</div>
+        {% if page.location %}
+          <a class="button" href="{{ page.location | escape }}">{% if page.main_tool == "tableau" %}Open the dashboard{% else %}View the code{% endif %}</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if rest != "" %}
+      <div class="project__text text-page">
+        <div class="page__content">
+          {{ rest }}
+        </div>
+      </div>
+    {% endif %}
+
+    {%- assign project_posts = "" | split: "" -%}
+    {%- if page.post_tag -%}
+      {%- assign project_tag = page.post_tag | downcase | prepend: "|" | append: "|" -%}
+      {%- for post in site.posts -%}
+        {%- assign post_tags = post.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
+        {%- if post.hidden != true and post_tags contains project_tag -%}
+          {%- assign project_posts = project_posts | push: post -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {% if project_posts.size > 0 %}
+      <section class="project__posts">
+        <h2>Posts about this project</h2>
+        {% for post in project_posts %}
+          <a href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+            <strong>{{ post.title | escape }}</strong>
+            {% if post.description %}<span>{{ post.description | escape }}</span>{% endif %}
+          </a>
+        {% endfor %}
+      </section>
+    {% endif %}
+  </article>
+</main>

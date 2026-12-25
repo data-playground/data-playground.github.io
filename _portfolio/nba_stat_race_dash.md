@@ -1,5 +1,5 @@
 ---
-title: "NBA Stat Race Dashboard"
+title: "NBA stat race"
 post_tag: "NBA stat race"
 main_tool: tableau
 tools: 
@@ -10,8 +10,10 @@ topics:
   - Analytics
 date: 2025-07-01T00:00:00+00:00
 location: https://public.tableau.com/app/profile/data.playground/viz/NBA2024StatRace/Instructions
-description: "Comparing NBA's main stats at the beginning of the 2024-25 season using Tableau out-of-the-box and extended capabilities"
+description: "The 2024–25 season’s top players, stat by stat."
+order: 40
 thumbnail: "/assets/img/portfolio/nba-2024-stat-race.png"
+thumbnail_alt: "Bar chart of the NBA points per game leaders on December 20, 2024"
 include_scripts: [
   "/assets/js/tableau-api.js"
 ]

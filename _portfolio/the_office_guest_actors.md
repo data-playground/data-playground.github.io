@@ -1,5 +1,5 @@
 ---
-title: '"The Office" guests'
+title: "“The Office” guests"
 post_tag: "The Office guests"
 main_tool: tableau
 tools: 
@@ -9,8 +9,10 @@ topics:
   - Storytelling
 date: 2025-07-01T00:00:00+00:00
 location: https://public.tableau.com/app/profile/data.playground/viz/TheOffice-GuestsRelationshipwithMainActors/TheOfficeGuests
-description: "Analyzing which guest actors that appeared on the hit TV Show 'The Office' shared other projects with the main actors"
+description: "Which guest actors worked with the main cast elsewhere."
+order: 50
 thumbnail: "/assets/img/portfolio/the_office_guests.png"
+thumbnail_alt: "Dashboard about the guest actors of The Office, with a bar for each actor"
 ---
 
 One of the most historic comedy TV shows ever, "The Office" was a career starter (or at least launcher) for basically every one of its main actors. But it also had it own batch of actors that had smaller parts or appeared in an episode that enjoyed other works with the show's main actors.
