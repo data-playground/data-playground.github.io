@@ -1,5 +1,6 @@
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 await sleep(1500);startGame(WSEL.slice(0,2),5);
+NS=true; // no autosave: without a pause between rounds the saves pile up in memory
 const ev=[];const oc=cnews;
 cnews=x=>{ev.push(`S${G.season} ${x}`);oc(x)};
 let sk=0,re=0,tot=0;

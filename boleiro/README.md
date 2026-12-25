@@ -68,11 +68,11 @@ docs/                   roadmap and notes
 ## Tests
 
 ```bash
-npm test             # quick headless checks (about a minute)
+npm test             # quick headless checks (2 to 3 minutes)
 npm run test:long    # adds multi-season simulations
 ```
 
-They load the real scripts into a Node `vm` context with a fake DOM, start a game and exercise the systems (transfers, part-exchange, national teams, sackings, save round trip, and so on). They check for crashes and broken invariants; they are not a replacement for playing.
+They load the real scripts into a Node `vm` context with a fake DOM, start a game and exercise the systems (transfers, part-exchange, national teams, sackings, save round trip, and so on). They check for crashes and broken invariants; they are not a replacement for playing. A test that plays many rounds in a loop should set `NS=true` after `startGame`, which switches autosave off. Otherwise the saves pile up in memory until the loop ends.
 
 ## Name
 

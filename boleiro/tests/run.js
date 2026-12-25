@@ -6,7 +6,7 @@ const cases = fs.readdirSync(dir).filter(f => f.endsWith(".js") && (long || !f.s
 let failed = 0;
 for (const c of cases) {
   const t0 = Date.now();
-  const r = spawnSync(process.execPath, ["--max-old-space-size=6000", path.join(__dirname, "harness.js"), index, path.join(dir, c)], { encoding: "utf8", timeout: 20 * 60 * 1000 });
+  const r = spawnSync(process.execPath, ["--max-old-space-size=1500", path.join(__dirname, "harness.js"), index, path.join(dir, c)], { encoding: "utf8", timeout: 20 * 60 * 1000 });
   const out = (r.stdout || "") + (r.stderr || "");
   const bad = r.status !== 0 || /TEST ERROR|ReferenceError|TypeError|SyntaxError/.test(out);
   if (bad) { failed++; console.log("FAIL", c); console.log(out.split("\n").slice(-12).join("\n")); }
