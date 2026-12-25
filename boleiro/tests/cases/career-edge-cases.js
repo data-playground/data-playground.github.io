@@ -1,6 +1,7 @@
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 await sleep(1500);
 startGame(WSEL.slice(0,2),5);
+NS=true; // no autosave: without a pause between rounds the saves pile up in memory
 G.bc=100;G.jl=false;
 // 1. old-save simulation: no ap/oa fields, roundtrip through load()
 delete G.ap;delete G.oa;

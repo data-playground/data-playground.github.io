@@ -1,6 +1,7 @@
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 await sleep(1500);
 startGame(WSEL.slice(0,2),5);const me=G.t[G.me];
+NS=true; // no autosave: without a pause between rounds the saves pile up in memory
 let n=0,bad=0,V={},sh=[0,0],ot=[0,0],pos=0,bl={};
 for(let i=0;i<38;i++){G.jl=false;G.bc=Math.max(G.bc,50);doRound(false);
  const r=G.res[G.res.length-1],x=r&&r.find(y=>y.h==G.me||y.a==G.me);if(!x){bad++;continue}

@@ -1,6 +1,7 @@
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 await sleep(1500);
 startGame(WSEL.slice(0,2),5);
+NS=true; // no autosave: without a pause between rounds the saves pile up in memory
 let seen={},bad=0,orient=0,n=0;
 for(let i=0;i<150&&G.season<3;i++){G.bc=100;G.jl=false;doRound(false);
  for(const c of Object.values(cups())){for(const v of [c.nid]){G.cv=v;try{const h=cupHTML(G.t[G.me]);if(/undefined|NaN|\[object/.test(h)){bad++;console.log('BAD',v,i)}
