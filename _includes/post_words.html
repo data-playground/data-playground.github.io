@@ -1,0 +1,6 @@
+{%- comment -%} Sets `words`, the few words shown when a post has no picture. Parameter: post. {%- endcomment -%}
+{%- if include.post.tags.size > 0 -%}
+  {%- assign words = include.post.tags | slice: 0, 2 | join: ", " -%}
+{%- else -%}
+  {%- assign words = include.post.title | truncatewords: 4, "" -%}
+{%- endif -%}

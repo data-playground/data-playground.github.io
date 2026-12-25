@@ -6,11 +6,7 @@
   {% if item_post.thumbnail %}
     <img class="post-item__picture" src="{{ item_post.thumbnail | relative_url }}" alt="">
   {% else %}
-    {%- if item_post.tags.size > 0 -%}
-      {%- assign words = item_post.tags | slice: 0, 2 | join: ", " -%}
-    {%- else -%}
-      {%- assign words = item_post.title | truncatewords: 4, "" -%}
-    {%- endif -%}
+    {%- include post_words.html post=item_post -%}
     <div class="post-item__picture tile" aria-hidden="true">{{ words | escape }}</div>
   {% endif %}
   <div class="post-item__text">
