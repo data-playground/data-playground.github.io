@@ -6,7 +6,7 @@ Jekyll site (Minimal Mistakes theme 4.24.0, customised) published by GitHub Page
 
 ## Commands
 
-Run from the repo root. They need Docker and Python 3, not Ruby. In a fresh clone, first run `git submodule update --init --depth 1`.
+Run from the repo root. They need Docker and Python 3, not Ruby.
 
 | Command | What it does | Time |
 |---|---|---|
@@ -45,20 +45,17 @@ Also keep existing URLs working.
 | `_layouts/`, `_includes/`, `_sass/`, `assets/` | Theme files mixed with custom ones, see below |
 | `_data/navigation.yml` | Header menu and footer links |
 | `assets/css/site.css` | Shared look: colors, font, header, footer, title size. Loads after the theme and Bootstrap. Reuse its variables in new styles. |
-| `_data/data_playground_data/` | Git submodule with collected news. Frozen: the job that updated it no longer runs. Do not edit or update it. |
 | `_tools/` | Build and check scripts, not published |
 | `boleiro/` | A separate app (browser football game), live at `/boleiro/`. Read `boleiro/README.md` first. |
 | `code/Recipes/` | Legacy, no longer used, but the unpublished Recipes post links to it. Leave it. |
 
 Files at the root or in folders without a leading `_` or `.` are published. To keep one off the site, add it to `exclude` in `_config.yml`.
 
-**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`. It shows the latest post large, then four small cards: the next posts, filled up with projects in their `order`. `page` is for plain text pages, such as About, `post` is for blog posts and `project` for portfolio items. The other main custom layouts are `portfolio`, `portfolio-embed`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones (posts by category, tag or language, all through `_includes/post_filter.html`). Theme layouts that are not here, such as `splash`, still exist in the remote theme. `/google-knowledge` needs Tailwind, and the shared styles were made on top of Bootstrap, so keep both in `_includes/head.html`. Do not reformat or upgrade files that only copy the theme.
+**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`. It shows the latest post large, then four small cards: the next posts, filled up with projects in their `order`. `page` is for plain text pages, such as About, `post` is for blog posts and `project` for portfolio items. The other main custom layouts are `portfolio`, `portfolio-embed`, `programs`, `postcollection` and the `*_filter` ones (posts by category, tag or language, all through `_includes/post_filter.html`). Theme layouts that are not here, such as `splash`, still exist in the remote theme. The shared styles were made on top of Bootstrap, so keep it in `_includes/head.html`. Do not reformat or upgrade files that only copy the theme.
 
 ## Do not search or read whole
 
 - `_site/`: build output, never edit it
-- `_data/data_playground_data/*.json`: up to 6 MB each
-- `_pages/Google Knowledge/*.xml`: near-identical copies of one template
 - `assets/js/main.min.js`, `assets/js/vendor/`, `assets/js/lunr/`, `boleiro/js/data/world.js`, `package-lock.json`
 
 ## Adding content
@@ -104,4 +101,4 @@ picture_words: "FIFA match data"
 
 ## Google Knowledge
 
-`/google-knowledge` is built by `_layouts/google_posts.html` from two submodule files, `GOOGLE_WORKSPACE_BLOG.json` and `GOOGLE_APPS_UPDATES.json`. The RSS and JSON feeds in `_pages/` that go with it are currently broken: the files contain leftover merge conflict markers. `build_pages.py`, which generated them, does not run either. Do not fix these as part of other work.
+Retired in December 2026. `/google-knowledge` only shows a short note, so old links keep working. The collected news is in the separate `data-playground-data` repo.
