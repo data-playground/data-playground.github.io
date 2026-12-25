@@ -1,5 +1,6 @@
 ---
 title: "FIFA World Cup history through goals"
+post_tag: "World Cup history through goals"
 main_tool: tableau
 tools: 
   - Tableau

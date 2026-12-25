@@ -2,6 +2,10 @@
 title: "Data Storage"
 categories: 
   - en
+tags: ["NBA stat race"]
+description: "How to choose where your data lives: Excel, CSV files or a database."
+thumbnail: "/assets/img/posts/data-storage.png"
+thumbnail_alt: "Bar chart of the NBA points per game leaders on December 20, 2024, from Antetokounmpo with 32.7 to Davis with 27.5"
 date: 2022-01-12T17:00:00+00:00
 include_scripts: [
   "/assets/js/posts/2022-01-12-data-storage.js"

@@ -1,5 +1,6 @@
 ---
 title: "Movie and TV Recommender - Part 2: the Models"
+post_tag: "Recommender models"
 main_tool: python
 tools: 
   - Python

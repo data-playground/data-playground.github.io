@@ -1,5 +1,6 @@
 ---
 title: "Movie and TV Recommender - Part 3: the Application"
+post_tag: "Movie and TV recommender"
 main_tool: python
 tools: 
   - Streamlit

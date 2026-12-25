@@ -1,0 +1,15 @@
+{%- comment -%}
+Sets `project` to the portfolio item that belongs to a post, or to nil.
+A post belongs to a project when one of its tags is the project's `post_tag`.
+{%- endcomment -%}
+{%- assign project = nil -%}
+{%- assign post_tags = include.post.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
+{%- for item in site.portfolio -%}
+  {%- if item.post_tag -%}
+    {%- assign project_tag = item.post_tag | downcase | prepend: "|" | append: "|" -%}
+    {%- if post_tags contains project_tag -%}
+      {%- assign project = item -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
