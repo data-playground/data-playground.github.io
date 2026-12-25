@@ -154,7 +154,6 @@ exclude:
   - boleiro/AGENTS.md
   - package.json
   - package-lock.json
-  - Rakefile
   - README
   - tmp
   # - /docs # ignore Minimal Mistakes /docs
