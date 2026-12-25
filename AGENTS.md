@@ -47,7 +47,6 @@ Also keep existing URLs working.
 | `assets/css/site.css` | Shared look: colors, font, header, footer, title size. Loads after the theme and Bootstrap. Reuse its variables in new styles. |
 | `_tools/` | Build and check scripts, not published |
 | `boleiro/` | A separate app (browser football game), live at `/boleiro/`. Read `boleiro/README.md` first. |
-| `code/Recipes/` | Legacy, no longer used, but the unpublished Recipes post links to it. Leave it. |
 
 Files at the root or in folders without a leading `_` or `.` are published. To keep one off the site, add it to `exclude` in `_config.yml`.
 
