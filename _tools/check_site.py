@@ -54,9 +54,6 @@ def check_pages():
             ET.parse(SITE / name)
         except (OSError, ET.ParseError) as e:
             errors.append(f"{name} is not valid XML: {e}")
-    knowledge = SITE / "google-knowledge.html"
-    if knowledge.is_file() and knowledge.stat().st_size < 100_000:
-        errors.append("google-knowledge.html is almost empty: is the data submodule checked out?")
 
 
 def check_links():

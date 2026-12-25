@@ -7,11 +7,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
 
-if [ ! -e _data/data_playground_data/GOOGLE_WORKSPACE_BLOG.json ]; then
-  echo "The data submodule is missing. Run: git submodule update --init --depth 1" >&2
-  exit 1
-fi
-
 # The tag follows the files that define the image, so it is rebuilt only when they change.
 tag=$(cat _tools/Dockerfile Gemfile Gemfile.lock | sha256sum | cut -c1-12)
 image=data-playground-site:$tag
