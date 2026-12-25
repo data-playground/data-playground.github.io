@@ -1,0 +1,66 @@
+{%- comment -%}
+Tool filters and project cards, used by /portfolio and /portfolio-embed.
+Parameter: new_tab, true to open projects in a new tab.
+{%- endcomment -%}
+{%- assign projects = site.portfolio | sort: "order", "last" -%}
+{%- assign tools = "" | split: "" -%}
+{%- for item in projects -%}
+  {%- if item.tools -%}{%- assign tools = tools | concat: item.tools -%}{%- endif -%}
+{%- endfor -%}
+{%- assign tools = tools | uniq -%}
+
+<div class="filters" role="group" aria-label="Filter projects by tool">
+  <button class="filters__button" type="button" data-filter="All" aria-pressed="true">All</button>
+  {% for tool in tools %}
+    <button class="filters__button" type="button" data-filter="{{ tool | escape }}" aria-pressed="false">{{ tool | escape }}</button>
+  {% endfor %}
+</div>
+
+<div class="project-grid">
+  {% for item in projects %}
+    {%- assign filters = item.tools | concat: item.topics -%}
+    <article class="project-card" data-filters="{{ filters | join: '|' | escape }}">
+      {% if item.thumbnail %}
+        <img class="project-card__picture" src="{{ item.thumbnail | relative_url }}" alt="">
+      {% else %}
+        <div class="project-card__picture tile" aria-hidden="true">{{ item.picture_words | default: item.title | escape }}</div>
+      {% endif %}
+      <h2 class="project-card__title"><a href="{{ item.url | relative_url }}"{% if include.new_tab %} target="_blank"{% endif %}>{{ item.title | escape }}</a></h2>
+      <p class="project-card__summary">{{ item.description | escape }}</p>
+      <p class="project-card__tools">{{ item.tools | join: ", " | escape }}</p>
+    </article>
+  {% endfor %}
+</div>
+
+<script>
+  (function () {
+    var buttons = Array.from(document.querySelectorAll('.filters__button'));
+    var cards = Array.from(document.querySelectorAll('.project-card'));
+
+    // Links with a topic in the address, such as ?cat=ETL, work too, even though topics have no button.
+    function show(filter) {
+      var matches = cards.filter(function (card) {
+        return card.dataset.filters.split('|').includes(filter);
+      });
+      if (!matches.length) {
+        filter = 'All';
+        matches = cards;
+      }
+      cards.forEach(function (card) { card.hidden = !matches.includes(card); });
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.filter === filter);
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set('cat', button.dataset.filter);
+        window.history.replaceState(null, '', url);
+        show(button.dataset.filter);
+      });
+    });
+
+    show(new URLSearchParams(window.location.search).get('cat') || 'All');
+  })();
+</script>

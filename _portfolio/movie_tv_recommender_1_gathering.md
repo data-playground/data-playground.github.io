@@ -1,5 +1,5 @@
 ---
-title: "Movie and TV Recommender - Part 1: the Gathering"
+title: "Movie and TV data"
 post_tag: "Movie and TV data"
 main_tool: python
 tools: 
@@ -11,8 +11,9 @@ topics:
   - WebScraping
 date: 2025-07-01T00:00:00+00:00
 location: https://github.com/data-playground/data-playground-base/blob/main/movie_recommender/movie_recommender_etl.py
-description: "Extracting metadata for movies and TV shows since 2000 to power a content recommender"
-thumbnail: "/assets/img/portfolio/movie_tv_recommender_gathering.png"
+description: "The titles and keywords behind the recommender."
+order: 80
+picture_words: "Movies and TV since 2000"
 ---
 
 Who has not spent a good part of their night or weekend scrolling through all their streaming services to decide of what to watch next? While every service has their own recommender, a struggle is to find cross-service recommendations, getting that whodunnit marathon right.

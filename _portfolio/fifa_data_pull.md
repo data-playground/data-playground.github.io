@@ -1,5 +1,5 @@
 ---
-title: "FIFA Data Pull"
+title: "FIFA data pull"
 post_tag: "FIFA data pull"
 main_tool: python
 tools: 
@@ -11,8 +11,9 @@ topics:
   - API
 date: 2025-07-01T00:00:00+00:00
 location: https://github.com/data-playground/data-playground-base/blob/main/fifa/fifa_data_pull.py
-description: Extracting data from the FIFA's own API for the football data nerd happinness
-thumbnail: "/assets/img/portfolio/fifa_data_pull.png"
+description: "Collecting matches from FIFA’s own API."
+order: 70
+picture_words: "FIFA match data"
 
 ---
 

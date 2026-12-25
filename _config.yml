@@ -229,7 +229,7 @@ defaults:
       path: "_portfolio"
       type: portfolio
     values:
-      layout: single
+      layout: project
       author_profile: true
       read_time: false
       words_per_minute: 200

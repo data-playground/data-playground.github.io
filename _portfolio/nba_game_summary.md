@@ -1,5 +1,5 @@
 ---
-title: "NBA Game Summary"
+title: "NBA game summary"
 post_tag: "NBA game summary"
 main_tool: python
 tools: 
@@ -11,8 +11,9 @@ topics:
   - API
 date: 2025-07-01T00:00:00+00:00
 location: https://github.com/data-playground/data-playground-base/blob/main/nba/nba_game_summary.py
-description: Exploring NBA data by gathering its box scores and play-by-play tables from its public facing API
-thumbnail: "/assets/img/portfolio/nba_game_summary.png"
+description: "Collecting the league’s public game data."
+order: 60
+picture_words: "NBA box scores and play-by-play"
 ---
 
 NBA is synonym with basketball. The leading organization for basketball association (by far, with European basketball and its own developmental league trailing by a long distance) offers a rich variety of data points for the data and basketball enthusiasts.

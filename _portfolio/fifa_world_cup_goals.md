@@ -1,5 +1,5 @@
 ---
-title: "FIFA World Cup history through goals"
+title: "World Cup history through goals"
 post_tag: "World Cup history through goals"
 main_tool: tableau
 tools: 
@@ -10,8 +10,10 @@ topics:
   - Storytelling
 date: 2025-07-01T00:00:00+00:00
 location: https://public.tableau.com/views/FIFAWC_17517455560160/FIFAWorldCupGoals?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
-description: "Exploring the history of one of the largest competitions in the world, FIFA's Football World Cup, through the goals scored, touring through its countries, goalscorers and more"
+description: "Nearly a century of goals: who scored them, when and for whom."
+order: 10
 thumbnail: "/assets/img/portfolio/fifa-world-cup-goals-tableau.png"
+thumbnail_alt: "World Cup dashboard laid out as a football pitch"
 ---
 
 To celebrate one of the biggest competitions in the world, I went through the history of the FIFA World Cup through the kicks and headers of the goals scored in the competition.
