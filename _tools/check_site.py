@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "_site"
 HOST = "data-playground.github.io"
 MUST_EXIST = ["/", "/archive/", "/portfolio", "/programs/", "/google-knowledge", "/pages/about",
-              "/categories", "/tags", "/languages", "/404.html", "/feed.xml", "/sitemap.xml", "/boleiro/"]
+              "/categories", "/category", "/tags", "/languages", "/404.html", "/feed.xml", "/sitemap.xml", "/boleiro/"]
 MUST_NOT_EXIST = ["AGENTS.md", "AGENTS.html", "CLAUDE.md", "CLAUDE.html",
                   "boleiro/AGENTS.md", "boleiro/AGENTS.html", "_tools"]
 
