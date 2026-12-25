@@ -1,0 +1,301 @@
+/* Shared look of the site: colors, font, header, footer and basic text.
+   Loaded last, after the theme and Bootstrap, so it can stay simple. */
+
+:root {
+  --color-text: #16181d;
+  --color-text-secondary: #50545f;
+  --color-blue: #2b40c4;
+  --color-yellow: #ffd447; /* small accent, only on blue */
+  --color-panel: #eef0f7;
+  --color-line: #d5d9e6;
+  --font: "Schibsted Grotesk", Arial, sans-serif;
+  --radius: 12px;
+  --page-width: 1240px;
+  --text-width: 720px;
+  --gutter: 63px;
+  --header-height: 64px;
+  --title-size: 48px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+    --header-height: 52px;
+    --title-size: 40px;
+  }
+}
+
+/* Basics */
+
+html {
+  background: #fff;
+}
+
+body {
+  background: #fff;
+  color: var(--color-text);
+  font-family: var(--font);
+}
+
+h1, h2, h3, h4, h5, h6,
+button, input, select, textarea,
+.btn, .page__meta, .archive__item-title, .archive__subtitle, .author__name, .author__content, .author__urls,
+.nav__title, .toc, .pagination a, .page__content dt, .page__content dd, .page__content table {
+  font-family: var(--font);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+body #main {
+  box-sizing: border-box;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  padding: 36px var(--gutter) 48px !important; /* stronger than posts.css, which removes the side padding */
+}
+
+#main .page__title {
+  margin: 0 0 24px;
+  font-size: var(--title-size);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.page__content {
+  overflow-wrap: break-word; /* long links and commands would widen the page on phones */
+}
+
+.page__content a:not(.btn):not(.header-link) {
+  color: var(--color-blue);
+}
+
+.btn-primary,
+.btn--primary {
+  background-color: var(--color-blue);
+  border-color: var(--color-blue);
+  border-radius: 24px;
+}
+
+/* Header */
+
+.site-header {
+  border-bottom: 1px solid var(--color-line);
+  background: #fff;
+}
+
+.site-header__inner {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-header a,
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header a:hover,
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.site-header__brand img {
+  width: auto;
+  height: 38px;
+}
+
+.site-nav ul,
+.site-footer ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav ul {
+  gap: 32px;
+  font-size: 16px;
+}
+
+.site-nav a {
+  display: block;
+  padding: 10px 0;
+}
+
+.site-header__toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px; /* lines the icon up with the page edge */
+  padding: 10px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.site-header__toggle svg {
+  display: block;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 767px) {
+  .site-header__brand {
+    font-size: 18px;
+  }
+
+  .site-header__brand img {
+    height: 30px;
+  }
+
+  /* Without JavaScript the menu stays visible under the logo. */
+  .no-js .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .js .site-header__toggle {
+    display: block;
+  }
+
+  .js .site-nav {
+    display: none;
+    position: absolute;
+    z-index: 30;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: 8px var(--gutter);
+    border-bottom: 1px solid var(--color-line);
+    background: #fff;
+  }
+
+  .js .site-nav.is-open {
+    display: block;
+  }
+
+  .js .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .js .site-nav a {
+    padding: 12px 0;
+    font-size: 18px;
+  }
+}
+
+/* Footer */
+
+.site-footer {
+  clear: both;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.site-footer__inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-footer ul {
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.site-footer a {
+  display: block;
+  padding: 8px 0;
+}
+
+@media (max-width: 767px) {
+  .site-footer__tagline {
+    display: none;
+  }
+
+  .site-footer__inner {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .site-footer ul {
+    gap: 0 20px;
+  }
+}
+
+/* Text pages, such as About (_layouts/page.html) */
+
+.text-page {
+  max-width: var(--text-width);
+  margin: 0 auto;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.text-page .page__content h2 {
+  margin: 40px 0 16px;
+  padding: 0;
+  border: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.text-page .page__content p,
+.text-page .page__content ul,
+.text-page .page__content ol {
+  margin: 0 0 24px;
+}
+
+.text-page .page__content ul {
+  padding-left: 24px;
+  list-style: disc;
+}
+
+.text-page .page__content li {
+  margin-bottom: 8px;
+}
+
+.text-page .page__content a:not(.header-link) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .text-page {
+    font-size: 17px;
+  }
+
+  .text-page .page__content h2 {
+    font-size: 25px;
+  }
+}
