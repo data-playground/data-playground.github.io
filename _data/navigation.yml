@@ -1,15 +1,25 @@
-# main links
+# Header menu
 main:
-  - title: "About"
-    url: /pages/about
-  - title: "Portfolio"
-    url: /portfolio
   - title: "Posts"
     url: /archive/
+  - title: "Projects"
+    url: /portfolio
+  - title: "Boleiro"
+    url: /boleiro/
+  - title: "About"
+    url: /pages/about
+
+# Footer links
+footer:
   - title: "Programs"
     url: /programs/
-  - title: "Github"
-    url: https://github.com/data-playground/data-playground.github.io
-    newtab: true
-#  - title: "Youtube"
-#    url: https://youtube.com/channel/UCodxIOYMfJHqPcP9XMQNDyw
+  - title: "Boleiro"
+    url: /boleiro/
+  - title: "GitHub"
+    url: https://github.com/data-playground
+  - title: "Tableau"
+    url: https://public.tableau.com/app/profile/data.playground
+  - title: "X"
+    url: https://twitter.com/PlaygroundData
+  - title: "RSS"
+    url: /feed.xml

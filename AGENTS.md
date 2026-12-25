@@ -43,7 +43,8 @@ Also keep existing URLs working.
 | `_programs/` | Pages about tools, at `/programs/<file name>` |
 | `_pages/` | Main pages, mostly a few lines that pick a layout |
 | `_layouts/`, `_includes/`, `_sass/`, `assets/` | Theme files mixed with custom ones, see below |
-| `_data/navigation.yml` | Main menu |
+| `_data/navigation.yml` | Header menu and footer links |
+| `assets/css/site.css` | Shared look: colors, font, header, footer, title size. Loads after the theme and Bootstrap. Reuse its variables in new styles. |
 | `_data/data_playground_data/` | Git submodule with collected news. Frozen: the job that updated it no longer runs. Do not edit or update it. |
 | `_tools/` | Build and check scripts, not published |
 | `boleiro/` | A separate app (browser football game), live at `/boleiro/`. Read `boleiro/README.md` first. |
@@ -51,7 +52,7 @@ Also keep existing URLs working.
 
 Files at the root or in folders without a leading `_` or `.` are published. To keep one off the site, add it to `exclude` in `_config.yml`.
 
-**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`; `home.html` is the unused theme version. The other main custom layouts are `portfolio`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones. Do not reformat or upgrade files that only copy the theme.
+**Theme or custom?** The files in `_layouts/`, `_includes/`, `_sass/` and `assets/` override the remote theme. The home page is `home_new.html`; `home.html` is the unused theme version. `page` is for plain text pages, such as About. The other main custom layouts are `portfolio`, `programs`, `google_posts`, `postcollection` and the `*_filter` ones. Do not reformat or upgrade files that only copy the theme.
 
 ## Do not search or read whole
 

@@ -1,5 +1,6 @@
 ---
 title: "About"
+layout: page
 date: 2021-01-04T18:00:00+00:00
 author_profile: false
 ---
@@ -16,7 +17,7 @@ Most projects start with a topic I enjoy, such as football, basketball, movies o
 
 ## Where to start
 
-- [Portfolio](/portfolio): all the projects, with links to the code or the dashboard
+- [Projects](/portfolio): all the projects, with links to the code or the dashboard
 - [Posts](/archive/): articles
 - [Programs](/programs/): the tools I use, including Python, BigQuery and Tableau
 
