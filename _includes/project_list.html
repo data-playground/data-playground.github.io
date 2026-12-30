@@ -18,7 +18,9 @@ Parameter: new_tab, true to open projects in a new tab.
 
 <div class="project-grid">
   {% for item in projects %}
-    {%- assign filters = item.tools | concat: item.topics -%}
+    {%- assign no_topics = "" | split: "" -%}
+    {%- assign topics = item.topics | default: no_topics -%}
+    {%- assign filters = item.tools | concat: topics -%}
     <article class="project-card" data-filters="{{ filters | join: '|' | escape }}">
       {% if item.thumbnail %}
         <img class="project-card__picture" src="{{ item.thumbnail | relative_url }}" alt="">
