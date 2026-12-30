@@ -404,6 +404,10 @@ body #main {
   border-radius: var(--radius);
 }
 
+.post__code {
+  margin: 40px 0 0;
+}
+
 .post__project {
   display: flex;
   align-items: center;
@@ -412,6 +416,10 @@ body #main {
   padding: 16px;
   border-radius: 14px;
   background: var(--color-panel);
+}
+
+.post__code + .post__project {
+  margin-top: 24px;
 }
 
 .post__project,

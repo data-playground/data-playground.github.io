@@ -1,15 +1,27 @@
 {%- comment -%}
 Sets `project` to the portfolio item that belongs to a post, or to nil.
-A post belongs to a project when one of its tags is the project's `post_tag`.
+First the item whose `life_os_project` is the first part of the post's `code_folder`,
+else the one whose `post_tag` is one of the post's tags.
 {%- endcomment -%}
 {%- assign project = nil -%}
-{%- assign post_tags = include.post.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
-{%- for item in site.portfolio -%}
-  {%- if item.post_tag -%}
-    {%- assign project_tag = item.post_tag | downcase | prepend: "|" | append: "|" -%}
-    {%- if post_tags contains project_tag -%}
+{%- if include.post.code_folder -%}
+  {%- assign code_project = include.post.code_folder | split: "/" | first -%}
+  {%- for item in site.portfolio -%}
+    {%- if item.life_os_project and item.life_os_project == code_project -%}
       {%- assign project = item -%}
       {%- break -%}
     {%- endif -%}
-  {%- endif -%}
-{%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- unless project -%}
+  {%- assign post_tags = include.post.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
+  {%- for item in site.portfolio -%}
+    {%- if item.post_tag -%}
+      {%- assign project_tag = item.post_tag | downcase | prepend: "|" | append: "|" -%}
+      {%- if post_tags contains project_tag -%}
+        {%- assign project = item -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
