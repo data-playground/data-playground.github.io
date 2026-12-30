@@ -31,6 +31,9 @@ The publishing app creates the "Add post", "Update post" and "Remove post" commi
 - post file names like `YYYY-MM-DD-slug.md`
 - the posts permalink `/:collection/:title` in `_config.yml`
 - the `life_os_id` line in a post: never edit, copy or remove it
+- the `code_folder` line in a post: the same. It names the post's folder in the public repo `data-playground/data-playground-projects`, and the post links to it.
+
+The app (Life OS) also makes the pages in `_portfolio/` that have a `life_os_project` line, one for each project folder in that repo whose README has a header. Every hour it adds, updates and deletes them, in the commits "Add project", "Update project" and "Remove project". Never edit, copy or remove that line, and don't edit those pages: a change by hand is undone within the hour. Change the README in the projects repo instead.
 
 Also keep existing URLs working.
 
@@ -71,6 +74,8 @@ tags: ["Python", "SQL"]
 ```
 
 Optional: `thumbnail` (picture path, in `assets/img/posts/`) and `thumbnail_alt` (what it shows). Without a picture, the posts list shows a tile with the first two tags. To link a post to a project, add the project's `post_tag` to the post's `tags`. The app does not write these fields, so posts must look right without them.
+
+A post with `code_folder` links by itself to the page whose `life_os_project` is the first part of `code_folder`, and that page wins over a `post_tag` match.
 
 A far-future date, such as 2999-01-01, means "not published". Leave those dates alone.
 

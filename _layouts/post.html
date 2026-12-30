@@ -16,10 +16,13 @@ layout: default
     <div class="page__content">
       {{ content }}
     </div>
+    {% if page.code_folder %}
+      <p class="post__code"><a class="button" href="https://github.com/data-playground/data-playground-projects/tree/HEAD/{{ page.code_folder | uri_escape | escape }}">View the code</a></p>
+    {% endif %}
     {% if project %}
       <a class="post__project" href="{{ project.url | relative_url }}">
         {% if project.thumbnail %}<img src="{{ project.thumbnail | relative_url }}" alt="" loading="lazy">{% endif %}
-        <span><span class="post__project-label">From the project</span> <span class="post__project-title">{{ project.post_tag | escape }}</span></span>
+        <span><span class="post__project-label">From the project</span> <span class="post__project-title">{{ project.post_tag | default: project.title | escape }}</span></span>
       </a>
     {% endif %}
   </article>

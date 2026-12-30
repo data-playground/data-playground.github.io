@@ -34,11 +34,20 @@ layout: default
     {% endif %}
 
     {%- assign project_posts = "" | split: "" -%}
-    {%- if page.post_tag -%}
+    {%- if page.post_tag or page.life_os_project -%}
       {%- assign project_tag = page.post_tag | downcase | prepend: "|" | append: "|" -%}
       {%- for post in site.posts -%}
-        {%- assign post_tags = post.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
-        {%- if post.hidden != true and post_tags contains project_tag -%}
+        {%- if post.hidden == true -%}{%- continue -%}{%- endif -%}
+        {%- assign in_project = false -%}
+        {%- if page.post_tag -%}
+          {%- assign post_tags = post.tags | join: "|" | downcase | prepend: "|" | append: "|" -%}
+          {%- if post_tags contains project_tag -%}{%- assign in_project = true -%}{%- endif -%}
+        {%- endif -%}
+        {%- if page.life_os_project and post.code_folder -%}
+          {%- assign code_project = post.code_folder | split: "/" | first -%}
+          {%- if code_project == page.life_os_project -%}{%- assign in_project = true -%}{%- endif -%}
+        {%- endif -%}
+        {%- if in_project -%}
           {%- assign project_posts = project_posts | push: post -%}
         {%- endif -%}
       {%- endfor -%}

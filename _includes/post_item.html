@@ -13,6 +13,6 @@
     <time class="post-item__date" datetime="{{ item_post.date | date_to_xmlschema }}">{{ item_post.date | date: "%B %-d, %Y" }}</time>
     <h2 class="post-item__title"><a href="{{ item_post.url | relative_url }}">{{ item_post.title | escape }}</a></h2>
     {% if summary != "" %}<p class="post-item__summary">{{ summary }}</p>{% endif %}
-    {% if project %}<a class="post-item__project" href="{{ project.url | relative_url }}">Project: {{ project.post_tag | escape }}</a>{% endif %}
+    {% if project %}<a class="post-item__project" href="{{ project.url | relative_url }}">Project: {{ project.post_tag | default: project.title | escape }}</a>{% endif %}
   </div>
 </article>
